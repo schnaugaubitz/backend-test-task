@@ -10,7 +10,7 @@ PHONY: help
 help: ## This help.
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-init: down build install up success-message console ## Initialize environment
+init: down build install up wait migrate success-message console ## Initialize environment
 
 build: ## Build services.
 	${DC} build $(c)
@@ -38,3 +38,9 @@ install: ## Install dependencies without running the whole application.
 success-message:
 	@echo "You can now access the application at http://localhost:8337"
 	@echo "Good luck! 🚀"
+
+wait:
+	@sleep 5
+
+migrate:
+	${DC_EXEC} php bin/console doctrine:migrations:migrate -q

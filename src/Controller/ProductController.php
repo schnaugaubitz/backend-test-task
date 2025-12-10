@@ -2,17 +2,26 @@
 
 namespace App\Controller;
 
-use Symfony\Component\HttpFoundation\Response;
+use App\DTO\CalculatePriceDTO;
+use App\DTO\PurchaseDTO;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
+use Symfony\Component\Routing\Attribute\Route;
 
 class ProductController
 {
-    public function calculatePrice(): Response
-    {
+    #[Route('/calculate-price', methods: ['POST'], format: 'json')]
+    public function calculatePrice(
+        #[MapRequestPayload()] CalculatePriceDTO $requestData
+    ): JsonResponse {
         //ToDo
+        return new JsonResponse($requestData);
     }
 
-    public function purchase(): Response
-    {
+    #[Route('/purchase', methods: ['POST'])]
+    public function purchase(
+        #[MapRequestPayload()] PurchaseDTO $requestData
+    ): JsonResponse {
         //ToDo
     }
 }
