@@ -23,5 +23,6 @@ class ProductController
         #[MapRequestPayload()] PurchaseDTO $requestData
     ): JsonResponse {
         //ToDo
+        return new JsonResponse($requestData);
     }
 }
