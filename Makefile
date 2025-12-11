@@ -10,7 +10,7 @@ PHONY: help
 help: ## This help.
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-init: down build install up wait migrate success-message console ## Initialize environment
+init: down build install up wait migrate test success-message console ## Initialize environment
 
 build: ## Build services.
 	${DC} build $(c)
@@ -44,3 +44,6 @@ wait:
 
 migrate:
 	${DC_EXEC} php bin/console doctrine:migrations:migrate -q
+
+test:
+	${DC_EXEC} php bin/phpunit
