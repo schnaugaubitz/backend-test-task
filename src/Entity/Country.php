@@ -15,7 +15,7 @@ class Country
     private ?string $code = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 5, scale: 2)]
-    private ?float $tax = null;
+    private ?string $tax = null;
 
     public function getCode(): ?string
     {
@@ -27,7 +27,7 @@ class Country
         return $this->tax;
     }
 
-    public function setTax(float $tax): static
+    public function setTax(string $tax): static
     {
         $this->tax = $tax;
 

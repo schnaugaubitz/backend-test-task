@@ -21,7 +21,7 @@ class Coupon
     private ?int $type = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
-    private ?float $value = null;
+    private ?string $value = null;
 
     public function getId(): ?string
     {
@@ -40,12 +40,12 @@ class Coupon
         return $this;
     }
 
-    public function getValue(): ?float
+    public function getValue(): ?string
     {
         return $this->value;
     }
 
-    public function setValue(float $value): static
+    public function setValue(string $value): static
     {
         $this->value = $value;
 
