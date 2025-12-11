@@ -4,8 +4,8 @@ namespace App\Exception;
 
 class PaymentErrorException extends AbstractException
 {
-    public function __construct(string $provider, string $errorMessage)
+    public function __construct(string $processor, string $errorMessage)
     {
-        parent::__construct("$provider payment error: $errorMessage");
+        parent::__construct("$processor payment error: $errorMessage");
     }
 }

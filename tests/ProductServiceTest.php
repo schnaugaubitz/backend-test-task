@@ -4,7 +4,7 @@ namespace App\Tests;
 
 use App\DTO\PurchaseDTO;
 use App\Exception\IncorrectCouponCodeException;
-use App\Exception\IncorrectPaymentProviderException;
+use App\Exception\IncorrectPaymentProcessorException;
 use App\Exception\PaymentErrorException;
 use App\Exception\ProductNotFoundException;
 use App\Service\ProductService;
@@ -57,7 +57,7 @@ class ProductServiceTest extends KernelTestCase
         } catch (Exception $e) {
             $exception = $e;
         }
-        $this->assertTrue($exception instanceof IncorrectPaymentProviderException);
+        $this->assertTrue($exception instanceof IncorrectPaymentProcessorException);
         $data->paymentProcessor = 'stripe';
         try {
             $productService->purchase($data);

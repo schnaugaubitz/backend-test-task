@@ -8,13 +8,14 @@ use App\Entity\Country;
 use App\Entity\Coupon;
 use App\Entity\Product;
 use App\Exception\IncorrectCouponCodeException;
-use App\Exception\IncorrectPaymentProviderException;
+use App\Exception\IncorrectPaymentProcessorException;
 use App\Exception\PaymentErrorException;
 use App\Exception\ProductNotFoundException;
 use App\Repository\CountryRepository;
 use App\Repository\CouponRepository;
 use App\Repository\ProductRepository;
 use App\Service\Payment\IPaymentService;
+use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
 class ProductService
 {
@@ -22,6 +23,7 @@ class ProductService
         private ProductRepository $productRepository,
         private CouponRepository $couponRepository,
         private CountryRepository $countryRepository,
+        private ParameterBagInterface $parameterBag,
     ) {}
 
     /**
@@ -68,16 +70,29 @@ class ProductService
     /**
      * Summary of purchase
      * @param PurchaseDTO $data
-     * @throws IncorrectPaymentProviderException
+     * @throws IncorrectPaymentProcessorException
      * @throws PaymentErrorException
      * @return void
      */
     public function purchase(PurchaseDTO $data)
     {
+        // Проверка, доступен ли указанный платёжный сервис для использования
+        $paymentProcessorAvailable = false;
+        $paymentProcessors = $this->parameterBag->get('app.payment_processors');
+        foreach (explode(',', $paymentProcessors) as $paymentProcessor) {
+            $paymentProcessor = trim($paymentProcessor);
+            if ($paymentProcessor === $data->paymentProcessor) {
+                $paymentProcessorAvailable = true;
+                break;
+            }
+        }
+        if (!$paymentProcessorAvailable) {
+            throw new IncorrectPaymentProcessorException();
+        }
         // Получаем имя класса для платёжного сервиса и проверяем его наличие в системе
         $className = 'App\Service\Payment\\' . ucfirst($data->paymentProcessor) . 'PaymentService';
         if (!class_exists($className)) {
-            throw new IncorrectPaymentProviderException();
+            throw new IncorrectPaymentProcessorException();
         }
         /** @var IPaymentService */
         $paymentService = new $className();
