@@ -23,7 +23,7 @@ class ProductController
         return new JsonResponse(['status' => 200, 'result' => $price]);
     }
 
-    #[Route('/purchase', methods: ['POST'])]
+    #[Route('/purchase', methods: ['POST'], format: 'json')]
     public function purchase(
         #[MapRequestPayload()] PurchaseDTO $requestData
     ): JsonResponse {

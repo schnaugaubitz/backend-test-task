@@ -8,10 +8,13 @@ use App\Entity\Country;
 use App\Entity\Coupon;
 use App\Entity\Product;
 use App\Exception\IncorrectCouponCodeException;
+use App\Exception\IncorrectPaymentProviderException;
+use App\Exception\PaymentErrorException;
 use App\Exception\ProductNotFoundException;
 use App\Repository\CountryRepository;
 use App\Repository\CouponRepository;
 use App\Repository\ProductRepository;
+use App\Service\Payment\IPaymentService;
 
 class ProductService
 {
@@ -62,9 +65,25 @@ class ProductService
         return (float)bcdiv(bcmul($price, bcadd('100', $tax)), '100', 2);
     }
 
+    /**
+     * Summary of purchase
+     * @param PurchaseDTO $data
+     * @throws IncorrectPaymentProviderException
+     * @throws PaymentErrorException
+     * @return void
+     */
     public function purchase(PurchaseDTO $data)
     {
+        // Получаем имя класса для платёжного сервиса и проверяем его наличие в системе
+        $className = 'App\Service\Payment\\' . ucfirst($data->paymentProcessor) . 'PaymentService';
+        if (!class_exists($className)) {
+            throw new IncorrectPaymentProviderException();
+        }
+        /** @var IPaymentService */
+        $paymentService = new $className();
+        // Расчёт цены
         $price = $this->calculatePrice($data);
-        //ToDo
+        // Проведение платежа
+        $paymentService->processPayment($price);
     }
 }

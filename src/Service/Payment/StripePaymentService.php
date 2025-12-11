@@ -8,9 +8,12 @@ use Systemeio\TestForCandidates\PaymentProcessor\StripePaymentProcessor;
 
 class StripePaymentService implements IPaymentService
 {
-    public function __construct(
-        private StripePaymentProcessor $stripePaymentProcessor,
-    ) {}
+    private StripePaymentProcessor $stripePaymentProcessor;
+
+    public function __construct()
+    {
+        $this->stripePaymentProcessor = new StripePaymentProcessor();
+    }
 
     public function processPayment(float $price): void
     {

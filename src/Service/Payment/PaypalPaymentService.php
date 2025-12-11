@@ -8,9 +8,12 @@ use Systemeio\TestForCandidates\PaymentProcessor\PaypalPaymentProcessor;
 
 class PaypalPaymentService implements IPaymentService
 {
-    public function __construct(
-        private PaypalPaymentProcessor $paypalPaymentProcessor,
-    ) {}
+    private PaypalPaymentProcessor $paypalPaymentProcessor;
+
+    public function __construct()
+    {
+        $this->paypalPaymentProcessor = new PaypalPaymentProcessor();
+    }
 
     public function processPayment(float $price): void
     {
